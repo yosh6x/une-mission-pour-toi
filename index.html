@@ -262,6 +262,8 @@ body:not(.locked) #gate{display:none}
 .ans{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;min-height:130px}
 .ans .btn{position:relative;z-index:2;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .ans [data-r=oui]{z-index:1}
+@media(max-width:600px){.ans{min-height:250px}}
+.ans .btn[data-r=peut],.ans .btn[data-r=non]{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <section class="scr" id="s8"><div class="inv">
 <p class="step" id="reveal">Le cadenas a cédé.</p>
@@ -529,8 +531,9 @@ const flee=b=>{
   const ox=br.left-(+b.dataset.dx||0),oy=br.top-(+b.dataset.dy||0);
   const avoid=[...document.querySelectorAll(".ans .btn,.sign p,.stamp")].filter(x=>x!==b).map(x=>{const q=x.getBoundingClientRect();return{left:q.left-12,right:q.right+12,top:q.top-12,bottom:q.bottom+12}});
   const pad=20,x0=card.left+pad,x1=card.right-pad-br.width,zt=b.closest(".inv").querySelector(".det").getBoundingClientRect().bottom+8,zb=b.closest(".ans").getBoundingClientRect().bottom,y0=zt,y1=Math.max(zt,zb-br.height);
-  let tx=ox,ty=oy;
-  for(let i=0;i<60;i++){const x=x0+Math.random()*Math.max(0,x1-x0),y=y0+Math.random()*Math.max(0,y1-y0),rc={left:x,right:x+br.width,top:y,bottom:y+br.height};if(Math.hypot(x-br.left,y-br.top)>60&&!avoid.some(a=>ov(a,rc))){tx=x;ty=y;break}}
+  const hard=[...document.querySelectorAll(".ans .btn")].filter(x=>x!==b).map(x=>{const q=x.getBoundingClientRect();return{left:q.left-6,right:q.right+6,top:q.top-6,bottom:q.bottom+6}});
+  let tx=ox,ty=oy,ok=false;
+  for(const [md,av] of [[60,avoid],[30,avoid],[30,hard],[0,hard]]){for(let i=0;i<120&&!ok;i++){const x=x0+Math.random()*Math.max(0,x1-x0),y=y0+Math.random()*Math.max(0,y1-y0),rc={left:x,right:x+br.width,top:y,bottom:y+br.height};if(Math.hypot(x-br.left,y-br.top)>md&&!av.some(a=>ov(a,rc))){tx=x;ty=y;ok=true}}if(ok)break}
   b.dataset.dx=tx-ox;b.dataset.dy=ty-oy;b.style.transform=`translate(${tx-ox}px,${ty-oy}px)`;
   const fs=$("fsay");fs.textContent=fled[r]>=MAXF?"Bon, d'accord : ce bouton ne bouge plus. Tu peux cliquer dessus.":pick(TAUNT.filter(t=>t!==fs.textContent));
 };
@@ -540,7 +543,8 @@ document.querySelectorAll(".ans [data-r]").forEach(b=>{
   const r=b.dataset.r;
   if(r==="oui"){b.addEventListener("click",()=>answer("oui",true));return}
   b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&fled[r]<MAXF)flee(b)});
-  b.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&fled[r]<MAXF){e.preventDefault();flee(b)}});
+  b.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&fled[r]<MAXF&&Date.now()-lastF>250){e.preventDefault();flee(b)}});
+  b.addEventListener("touchstart",e=>{if(fled[r]<MAXF){e.preventDefault();if(Date.now()-lastF>250)flee(b)}},{passive:false});
   b.addEventListener("click",()=>{if(Date.now()-lastF<450)return;if(fled[r]<MAXF){flee(b);return}answer(r,true)});
 });
 $("copy").addEventListener("click",()=>{const b=$("copy");try{navigator.clipboard.writeText($("rm").textContent).then(()=>{b.textContent="Copié !"},()=>{b.textContent="Sélectionne le texte pour le copier"})}catch(e){b.textContent="Sélectionne le texte pour le copier"}});
