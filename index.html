@@ -486,7 +486,7 @@ const R={
 };
 const tel=C.tel.replace(/[^\d+]/g,"");
 const dayList=()=>{const L=S.days.map(k=>{const x=fromIso(k);return `le ${JOURS[x.getDay()]} ${x.getDate()===1?"1er":x.getDate()} ${MOIS[x.getMonth()]}`});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" et "+L[L.length-1]};
-const msgFor=r=>{if(r!=="oui")return R[r].m;const vp=S.vac===true?" J'ai des vacances, alors va pour la surprise : je bloque un week-end entier.":S.vac===false?" Pas de vacances pour moi, donc ce sera à Lyon.":"";return `Oui ! J'ai ouvert ton cadenas.${vp} `+(S.days.length?`Je suis libre ${dayList()}. À toi de jouer !`:"Je te dis vite quels jours je suis libre.")};
+const msgFor=r=>{if(r!=="oui")return R[r].m;const vp=S.vac===true?" J'ai des vacances, alors va pour la surprise : je bloque un week-end entier.":S.vac===false?" Pas de vacances pour moi, donc ce sera à Lyon.":"";return `Oui ! J'ai ouvert ton cadenas.${vp} `+(S.days.length?`Je suis libre ${dayList()}.`:"Je te dis vite quels jours je suis libre.")};
 const fillMsg=()=>{
   const m=msgFor(S.r);$("rm").textContent=m;$("copy").textContent="Copier le message";
   $("sms").href=`sms:${tel}?&body=${encodeURIComponent(m)}`;
