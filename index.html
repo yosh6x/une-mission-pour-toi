@@ -343,7 +343,7 @@ const C={
   programme:"Je m'occupe de tout",
   tenue:"Ta tenue stylée dans laquelle tu te sens le mieux (je sais que tu as l'embarras du choix)",
   clin:"Il paraît que je manquais d'initiative. Alors j'ai pris celle de te fabriquer un jeu de piste entier.",
-  tel:"",                          // ton numéro, pour le bouton SMS
+  tel:"",                          // laissé vide exprès : le bouton SMS ouvre la messagerie et elle choisit le destinataire
   exemple:false
 };
 /* ============================= */
@@ -489,7 +489,7 @@ const dayList=()=>{const L=S.days.map(k=>{const x=fromIso(k);return `le ${JOURS[
 const msgFor=r=>{if(r!=="oui")return R[r].m;const vp=S.vac===true?" J'ai des vacances, alors va pour la surprise : je bloque un week-end entier.":S.vac===false?" Pas de vacances pour moi, donc ce sera à Lyon.":"";return `Oui ! J'ai ouvert ton cadenas.${vp} `+(S.days.length?`Je suis libre ${dayList()}. À toi de jouer !`:"Je te dis vite quels jours je suis libre.")};
 const fillMsg=()=>{
   const m=msgFor(S.r);$("rm").textContent=m;$("copy").textContent="Copier le message";
-  $("sms").hidden=!tel;$("sms").href=tel?`sms:${tel}?&body=${encodeURIComponent(m)}`:"#";
+  $("sms").href=`sms:${tel}?&body=${encodeURIComponent(m)}`;
 };
 /* Calendrier des disponibilités */
 let cm=0;const CMAX=5;
@@ -516,7 +516,7 @@ const answer=(r,anim)=>{
   $("rt").textContent=x.t;$("rp").textContent=x.p;
   $("cal").hidden=r!=="oui";if(r==="oui")drawCal();
   fillMsg();
-  $("telx").textContent=tel?`Son numéro : ${C.tel}`:"Envoie-le-lui par le moyen de ton choix.";
+  $("telx").textContent=tel?`Son numéro : ${C.tel}`:`Le bouton ouvre tes SMS avec le message déjà écrit : il ne te reste qu'à choisir ${C.de} dans tes contacts.`;
   show(9);
   if(r==="oui"&&anim){const c=$("conf");c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${["#2f4b6e","#d9b88b","#faf5ec","#8fa9c9"][i%4]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s"></i>`).join("");setTimeout(()=>{c.innerHTML=""},4600)}
 };
