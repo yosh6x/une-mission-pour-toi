@@ -36,9 +36,9 @@ body:not(.locked) #gate{display:none}
 <section id="gate"><div class="card">
 <svg class="gl" viewBox="0 0 84 96" aria-hidden="true"><path d="M22 44V30a20 20 0 0 1 40 0v14" fill="none" stroke="var(--mute)" stroke-width="8"/><rect x="8" y="42" width="68" height="50" rx="12" fill="var(--acc)"/><circle cx="42" cy="62" r="6" fill="var(--onacc)"/><path d="M42 66v12" stroke="var(--onacc)" stroke-width="5" stroke-linecap="round"/></svg>
 <h1>Accès réservé</h1>
-<p>Ce jeu de piste n'a été fabriqué que pour une seule personne. Pour entrer, donne <b>notre date</b>.</p>
-<p class="tip">Pas celle du premier rendez-vous : celle où «&nbsp;nous&nbsp;» est devenu officiel.</p>
-<form class="row" id="gform"><input id="gin" autocomplete="off" inputmode="numeric" placeholder="JJ/MM/AAAA" aria-label="Notre date"><button class="btn">Entrer</button></form>
+<p>Ce jeu de piste n'a été fabriqué que pour une seule personne. Pour entrer, donne <b>le nom de ces fleurs</b>.</p>
+<p class="tip">Celles qui t'ont apporté ce lien.</p>
+<form class="row" id="gform"><input id="gin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Le nom des fleurs" aria-label="Le nom des fleurs"><button class="btn">Entrer</button></form>
 <p class="say" id="gsay" aria-live="polite"></p>
 <button class="link" id="ghint">Un indice ?</button>
 <ul class="hints" id="gh"></ul>
@@ -570,13 +570,14 @@ const reset=()=>{
 let armed=false;
 $("reset").addEventListener("click",()=>{const b=$("reset");if(!armed){armed=true;b.textContent="Sûr ? Touche encore pour tout effacer";setTimeout(()=>{armed=false;b.textContent="Recommencer depuis le début"},4000);return}armed=false;b.textContent="Recommencer depuis le début";reset()});
 
-/* Porte d'entrée : notre date (10/09/2021) */
+/* Porte d'entrée : le nom latin de la tulipe, mêlé à son prénom (Tulipa Gesnerianna) */
 const GK="piste-date-porte";
-const GH=["C'était à la rentrée de septembre, en 2021.","Le jour tombe pile sur un chiffre rond.","Le 10 … / 09 / 2021."];let gn=0;
-const gOK=v=>{const d=v.replace(/\D/g,""),t=base(v);return d==="10092021"||d==="100921"||/^10 sept(embre)? 2021$/.test(t)};
+const GH=["Essaie en latin ?","C'est celui de l'espèce la plus cultivée.","Associe maintenant ton prénom à ce nom latin.","Essaie Tulipa Gesnerianna."];let gn=0;
+const gOK=v=>base(v).replace(/ /g,"")==="tulipagesnerianna";
+const gNear=v=>{const t=base(v).replace(/ /g,"");if(t==="tulipagesneriana")return "Presque ! Il manque juste un petit morceau de toi dedans.";if(/^tulipes?$/.test(t))return "Bien vu, ce sont des tulipes. Mais essaie en latin.";if(t==="tulipa")return "Bon début. Et l'espèce ?";if(t.includes("anna"))return "Il y a de toi là-dedans, c'est bien. Et la fleur ?";return null};
 const openGate=()=>{document.body.classList.remove("locked");try{localStorage.setItem(GK,"1")}catch(e){}};
 try{if(localStorage.getItem(GK)==="1")document.body.classList.remove("locked")}catch(e){}
-$("gform").addEventListener("submit",e=>{e.preventDefault();const v=$("gin").value;if(!v.trim()){$("gsay").textContent="Il faut écrire une date.";return}if(gOK(v)){$("gin").blur();$("gsay").textContent="C'est bien ça.";setTimeout(()=>{openGate();window.scrollTo(0,0)},500);return}$("gsay").textContent=/\b0?5\D*12\D*20(20)?\b/.test(v)?"Ça, c'est notre premier rendez-vous. Je parle de l'autre date.":pick(["Ce n'est pas celle-là. Cherche encore.","Non… mais tu brûles peut-être.","Ce n'est pas la bonne, essaie encore."]);shake($("gform"))});
+$("gform").addEventListener("submit",e=>{e.preventDefault();const v=$("gin").value;if(!v.trim()){$("gsay").textContent="Il faut écrire quelque chose.";return}if(gOK(v)){$("gin").blur();$("gsay").textContent="C'est bien ça.";setTimeout(()=>{openGate();window.scrollTo(0,0)},500);return}$("gsay").textContent=gNear(v)||pick(["Ce n'est pas ça. Regarde bien tes fleurs.","Non… mais tu brûles peut-être.","Pas tout à fait, essaie encore."]);shake($("gform"))});
 $("ghint").addEventListener("click",()=>{if(gn>=GH.length)return;const li=document.createElement("li");li.textContent=GH[gn++];$("gh").appendChild(li);$("ghint").textContent=gn>=GH.length?"Plus d'indice, tu y es presque !":"Un autre indice ?";if(gn>=GH.length)$("ghint").disabled=true});
 
 /* Démarrage et reprise */
