@@ -485,7 +485,7 @@ const R={
   non:{t:"Merci d'avoir joué jusqu'au bout.",p:"Vraiment. Ta réponse est la bonne si c'est la tienne, et elle sera respectée.",m:"J'ai fini ton jeu de piste, c'était une belle attention. Mais ce sera non."}
 };
 const tel=C.tel.replace(/[^\d+]/g,"");
-const dayList=()=>{const L=S.days.map(k=>{const x=fromIso(k);return `le ${JOURS[x.getDay()]} ${x.getDate()===1?"1er":x.getDate()} ${MOIS[x.getMonth()]}`});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" et "+L[L.length-1]};
+const dayList=()=>{const L=S.days.filter(k=>!BLOCK.includes(k)).map(k=>{const x=fromIso(k);return `le ${JOURS[x.getDay()]} ${x.getDate()===1?"1er":x.getDate()} ${MOIS[x.getMonth()]}`});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" et "+L[L.length-1]};
 const msgFor=r=>{if(r!=="oui")return R[r].m;const vp=S.vac===true?" J'ai des vacances, alors va pour la surprise : je bloque un week-end entier.":S.vac===false?" Pas de vacances pour moi, donc ce sera à Lyon.":"";return `Oui ! J'ai ouvert ton cadenas.${vp} `+(S.days.length?`Je suis libre ${dayList()}.`:"Je te dis vite quels jours je suis libre.")};
 const fillMsg=()=>{
   const m=msgFor(S.r);$("rm").textContent=m;$("copy").textContent="Copier le message";
@@ -493,13 +493,14 @@ const fillMsg=()=>{
 };
 /* Calendrier des disponibilités */
 let cm=0;const CMAX=5;
+const BLOCK=["2027-02-13","2027-02-14","2027-02-27","2027-02-28"];
 const drawCal=()=>{
   const f=new Date(t0.getFullYear(),t0.getMonth()+cm,1);
   $("cmo").textContent=`${MOIS[f.getMonth()]} ${f.getFullYear()}`;
   $("cprev").disabled=cm<=0;$("cnext").disabled=cm>=CMAX;
   const lead=(f.getDay()+6)%7,nd=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
   let h="<span></span>".repeat(lead);
-  for(let d=1;d<=nd;d++){const x=new Date(f.getFullYear(),f.getMonth(),d),k=iso(x),on=S.days.includes(k);h+=`<button type="button" data-day="${k}" ${x<t0?"disabled":""} aria-pressed="${on}" aria-label="${JOURS[x.getDay()]} ${d} ${MOIS[x.getMonth()]}">${d}</button>`}
+  for(let d=1;d<=nd;d++){const x=new Date(f.getFullYear(),f.getMonth(),d),k=iso(x),on=S.days.includes(k);h+=`<button type="button" data-day="${k}" ${x<t0||BLOCK.includes(k)?"disabled":""} aria-pressed="${on}" aria-label="${JOURS[x.getDay()]} ${d} ${MOIS[x.getMonth()]}">${d}</button>`}
   $("cdays").innerHTML=h;
   const n=S.days.length;$("ccount").textContent=n?`${n} jour${n>1?"s":""} choisi${n>1?"s":""}`:"Aucun jour choisi pour l'instant";
   $("cclear").hidden=!n;
@@ -507,7 +508,7 @@ const drawCal=()=>{
   $("vnote").textContent=S.vac===true?"Alors ce sera une surprise. Prévois un week-end entier et un peu de train : pas très loin, à mi-chemin entre nous deux.":S.vac===false?"Alors ce sera à Lyon : cette fois, c'est moi qui fais le trajet.":"";
 };
 $("vac").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;S.vac=b.dataset.v==="1";save();drawCal();fillMsg()});
-$("cdays").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b||b.disabled)return;const k=b.dataset.day;S.days=S.days.includes(k)?S.days.filter(x=>x!==k):[...S.days,k].sort();save();drawCal();fillMsg()});
+$("cdays").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b||b.disabled||BLOCK.includes(b.dataset.day))return;const k=b.dataset.day;S.days=S.days.includes(k)?S.days.filter(x=>x!==k):[...S.days,k].sort();save();drawCal();fillMsg()});
 $("cprev").addEventListener("click",()=>{if(cm>0){cm--;drawCal()}});
 $("cnext").addEventListener("click",()=>{if(cm<CMAX){cm++;drawCal()}});
 $("cclear").addEventListener("click",()=>{S.days=[];save();drawCal();fillMsg()});
