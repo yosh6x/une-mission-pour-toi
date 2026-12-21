@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Une mission pour toi</title>
-<meta name="claude:search" content="Un jeu de piste en une page, protégé par un nom de fleur à saisir : on résout six épreuves (question de calendrier, message chiffré de Vigenère, jeu de mémoire, casse-tête logique des boîtes mal étiquetées, proverbe en anagramme, question piège) qui donnent chacune un chiffre, puis on ouvre un cadenas à six chiffres qui révèle une invitation à un rendez-vous, avec un petit calendrier pour cocher ses jours libres. Style chic de carton d'invitation : cadenas en laiton sur fond bordeaux, filets dorés, cartes blanches, titres en Didone et texte sans empattements. Aussi : escape game, chasse au trésor, invitation interactive.">
+<meta name="claude:search" content="Un jeu de piste en une page, protégé par un nom de fleur à saisir : on résout six épreuves (question de calendrier, message chiffré de Vigenère, jeu de mémoire, casse-tête logique des boîtes mal étiquetées, proverbe en anagramme, question piège) qui donnent chacune un chiffre, puis on ouvre un cadenas à six chiffres qui révèle une invitation à un rendez-vous, avec un petit calendrier pour cocher ses jours libres. Style chic de carton d'invitation sous un ciel de nuit étoilé : fond bleu profond parsemé d'étoiles, cadenas en laiton, filets dorés, cartes blanches, titres en Didone et texte sans empattements. Aussi : escape game, chasse au trésor, invitation interactive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efebe9,#130a0d);--paper:light-dark(#ffffff,#1f1317);--ink:light-dark(#1b1416,#f3ece8);--mute:light-dark(#6f6266,#b8a8ac);--acc:light-dark(#74132a,#e6a7b3);--onacc:light-dark(#ffffff,#2a0a12);--line:light-dark(#e4dcd9,#3a2a2f);--soft:light-dark(#f8f4f2,#2a1a1f);--press:light-dark(#4e0c1b,#b77683);--edge:light-dark(#cdbfbb,#55404a);--brass:#c9a86c;--sh:0 30px 60px -32px rgba(70,10,25,.4)}
+:root{color-scheme:light dark;--bg:light-dark(#0c1631,#070c1c);--onbg:#f2ede2;--paper:light-dark(#ffffff,#121a33);--ink:light-dark(#141a2b,#eef0f6);--mute:light-dark(#5e6478,#a5acc0);--acc:light-dark(#18295a,#b4c6ee);--onacc:light-dark(#ffffff,#0a1128);--line:light-dark(#e1e4ec,#26304e);--soft:light-dark(#f4f5f9,#18213d);--press:light-dark(#0e1a3d,#d2ddf5);--edge:light-dark(#c7ccd9,#3a4566);--brass:#d3b47a;--sh:0 34px 70px -30px rgba(0,0,0,.6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(1.2px 1.2px at 22px 34px,#fff8,transparent),radial-gradient(1px 1px at 140px 90px,#fff6,transparent),radial-gradient(1.6px 1.6px at 210px 170px,#f3dca8aa,transparent),radial-gradient(1px 1px at 60px 210px,#fff5,transparent),radial-gradient(1.3px 1.3px at 270px 40px,#fff7,transparent),radial-gradient(900px 600px at 50% -10%,#1d2d63,transparent);background-size:300px 260px,300px 260px,300px 260px,300px 260px,300px 260px,100% 100%;background-repeat:repeat,repeat,repeat,repeat,repeat,no-repeat;background-attachment:fixed;color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.intro,.foot .link{color:var(--onbg)}
+.intro p{color:#d9d6cf}
 h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em}
 h1{font-size:clamp(34px,7vw,48px)}h2{font-size:clamp(30px,6vw,40px)}
 p{margin:0 0 1em}button,input{font:inherit;color:inherit}
@@ -45,10 +47,10 @@ body:not(.locked) #gate{display:none}
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px max(16px,4vw);max-width:680px;margin:0 auto}
-.brand{font-size:20px;color:var(--acc)}
+.brand{font-size:20px;color:var(--brass)}
 .bag{display:flex;gap:4px}
-.bag span{width:30px;height:40px;border-radius:2px;display:grid;place-items:center;font:500 20px/1 "Bodoni Moda",Georgia,serif;background:var(--paper);border:1px dashed var(--edge)}
-.bag span.on{background:var(--acc);border:1px solid var(--acc);color:var(--onacc)}
+.bag span{width:30px;height:40px;border-radius:2px;display:grid;place-items:center;font:500 20px/1 "Bodoni Moda",Georgia,serif;background:rgba(255,255,255,.04);border:1px dashed var(--brass)}
+.bag span.on{background:var(--brass);border:1px solid var(--brass);color:#0c1631}
 .bag span.pop{animation:pop .5s}
 .scr{display:none;max-width:680px;margin:0 auto;padding:6px max(16px,4vw) 40px}
 .scr.on{display:block;animation:in .45s ease}
@@ -87,25 +89,28 @@ body:not(.locked) #gate{display:none}
 .flag{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
 <section class="scr on intro" id="s0">
-<svg class="env" id="env" viewBox="0 0 400 260" role="img" aria-label="Un cadenas en laiton à six chiffres, fermé, sur un fond bordeaux">
+<svg class="env" id="env" viewBox="0 0 400 260" role="img" aria-label="Un cadenas en laiton à six chiffres, fermé, sous un ciel de nuit étoilé">
 <defs>
-<linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1429"/><stop offset="1" stop-color="#3f0915"/></linearGradient>
+<linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1430"/><stop offset="1" stop-color="#22386f"/></linearGradient>
 <linearGradient id="gbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0dcae"/><stop offset="1" stop-color="#a8814a"/></linearGradient>
 <linearGradient id="gsk" x1="0" x2="1"><stop offset="0" stop-color="#8f908f"/><stop offset=".45" stop-color="#f1efe9"/><stop offset="1" stop-color="#7d7c79"/></linearGradient>
 </defs>
 <rect width="400" height="260" fill="url(#gbg)"/>
 <rect x="12" y="12" width="376" height="236" fill="none" stroke="#c9a86c" stroke-opacity=".55"/>
 <rect x="17" y="17" width="366" height="226" fill="none" stroke="#c9a86c" stroke-opacity=".25"/>
-<ellipse cx="200" cy="226" rx="96" ry="7" fill="#000" opacity=".3"/>
+<g fill="#fff"><circle cx="48" cy="44" r="1.2" opacity=".8"/><circle cx="92" cy="98" r=".9" opacity=".6"/><circle cx="70" cy="170" r="1.1" opacity=".5"/><circle cx="128" cy="52" r=".8" opacity=".7"/><circle cx="300" cy="40" r="1" opacity=".7"/><circle cx="342" cy="96" r="1.3" opacity=".8"/><circle cx="318" cy="160" r=".9" opacity=".5"/><circle cx="262" cy="70" r=".8" opacity=".6"/><circle cx="40" cy="214" r="1" opacity=".4"/><circle cx="356" cy="200" r="1" opacity=".4"/><circle cx="180" cy="34" r=".8" opacity=".6"/></g>
+<g fill="#f3dca8"><path d="M78 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M330 64l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/><path d="M300 196l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z"/></g>
+<circle cx="58" cy="128" r="14" fill="#f3e6c4"/><circle cx="64" cy="123" r="13" fill="#0e1a3c"/>
+<ellipse cx="200" cy="226" rx="96" ry="7" fill="#000" opacity=".35"/>
 <path class="shk" d="M158 118V88a42 42 0 0 1 84 0v30" fill="none" stroke="url(#gsk)" stroke-width="16"/>
 <rect x="118" y="110" width="164" height="110" rx="8" fill="url(#gbr)"/>
 <rect x="118" y="196" width="164" height="24" rx="8" fill="#7a5a2c" opacity=".35"/>
 <rect x="120" y="112" width="160" height="2" fill="#fff" opacity=".6"/>
 <g font-family="Bodoni Moda, Didot, Georgia, serif" font-size="20" text-anchor="middle" fill="#f6efe3">
-<rect x="133" y="142" width="18" height="30" rx="2" fill="#4a0c19"/><rect x="156" y="142" width="18" height="30" rx="2" fill="#4a0c19"/><rect x="179" y="142" width="18" height="30" rx="2" fill="#4a0c19"/><rect x="203" y="142" width="18" height="30" rx="2" fill="#4a0c19"/><rect x="226" y="142" width="18" height="30" rx="2" fill="#4a0c19"/><rect x="249" y="142" width="18" height="30" rx="2" fill="#4a0c19"/>
+<rect x="133" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/><rect x="156" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/><rect x="179" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/><rect x="203" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/><rect x="226" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/><rect x="249" y="142" width="18" height="30" rx="2" fill="#0e1a3c"/>
 <text x="142" y="164">?</text><text x="165" y="164">?</text><text x="188" y="164">?</text><text x="212" y="164">?</text><text x="235" y="164">?</text><text x="258" y="164">?</text>
 </g>
-<text x="200" y="192" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-style="italic" font-size="12" fill="#4a0c19">six chiffres à gagner</text>
+<text x="200" y="192" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-style="italic" font-size="12" fill="#0e1a3c">six chiffres à gagner</text>
 <text x="372" y="238" text-anchor="end" font-family="Bodoni Moda, Didot, Georgia, serif" font-style="italic" font-size="22" fill="#c9a86c" id="sealL">L</text>
 </svg>
 <h1>Une mission pour toi, <span data-k="prenom"></span></h1>
@@ -152,7 +157,7 @@ body:not(.locked) #gate{display:none}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 6px}
 .mc{position:relative;aspect-ratio:3/4;border:0;border-radius:2px;padding:0;cursor:pointer;background:none}
 .mc span{position:absolute;inset:0;border-radius:2px;display:grid;place-items:center;transition:opacity .25s,transform .25s}
-.mc .b{background:linear-gradient(160deg,#6e1429,#3f0915);outline:1px solid var(--brass);outline-offset:-6px}
+.mc .b{background:radial-gradient(1px 1px at 30% 25%,#fff9,transparent),radial-gradient(1px 1px at 70% 60%,#fff7,transparent),radial-gradient(1.2px 1.2px at 40% 80%,#f3dca8,transparent),linear-gradient(160deg,#22386f,#0a1430);outline:1px solid var(--brass);outline-offset:-6px}
 .mc .b::after{content:"?";font:italic 400 28px/1 "Bodoni Moda",Georgia,serif;color:var(--brass)}
 .mc .f{background:var(--paper);border:1px solid var(--edge);opacity:0;transform:scale(.9);align-content:center;gap:4px;padding:4px;color:var(--acc)}
 .mc .f svg{width:46%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -171,7 +176,7 @@ body:not(.locked) #gate{display:none}
 
 <style>
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 6px}
-.box{position:relative;height:118px;border:1px solid var(--edge);border-radius:2px;background:var(--soft);box-shadow:0 14px 24px -16px rgba(70,10,25,.45);cursor:pointer;display:grid;place-items:end center;padding:0 4px 16px}
+.box{position:relative;height:118px;border:1px solid var(--edge);border-radius:2px;background:var(--soft);box-shadow:0 14px 24px -16px rgba(10,20,50,.45);cursor:pointer;display:grid;place-items:end center;padding:0 4px 16px}
 .box .lid{position:absolute;left:-5px;right:-5px;top:-1px;height:22px;border-radius:2px;background:var(--acc);box-shadow:inset 0 -2px 0 var(--brass);transition:transform .2s}
 .box:hover .lid,.box:focus-visible .lid{transform:translateY(-4px) rotate(-2deg)}
 .box .tag{background:var(--paper);color:var(--ink);border:1px solid var(--edge);font:italic 400 15px/1.15 "Bodoni Moda",Georgia,serif;padding:6px 8px;border-radius:1px;transform:rotate(-3deg);max-width:100%;hyphens:auto}
@@ -228,9 +233,9 @@ body:not(.locked) #gate{display:none}
 .lbody{position:relative;border-radius:8px;padding:20px 10px 16px;background:linear-gradient(150deg,#f0dcae,#a8814a);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(90,60,20,.25),var(--sh)}
 .dials{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .dial{display:grid;justify-items:center;background:rgba(90,60,20,.18);border-radius:12px;padding:2px 0}
-.dial button{width:100%;min-height:44px;border:0;background:none;color:#4a0c19;cursor:pointer;display:grid;place-items:center}
+.dial button{width:100%;min-height:44px;border:0;background:none;color:#0e1a3c;cursor:pointer;display:grid;place-items:center}
 .dial svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.dial output{display:grid;place-items:center;width:82%;height:52px;border-radius:2px;background:#4a0c19;color:#f6efe3;font:500 clamp(22px,5vw,30px)/1 "Bodoni Moda",Georgia,serif;box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
+.dial output{display:grid;place-items:center;width:82%;height:52px;border-radius:2px;background:#0e1a3c;color:#f6efe3;font:500 clamp(22px,5vw,30px)/1 "Bodoni Moda",Georgia,serif;box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
 .lockcard{text-align:center}.lockcard .btn{min-width:60%}
 </style>
 <section class="scr" id="s7"><div class="card lockcard">
@@ -519,7 +524,7 @@ const answer=(r,anim)=>{
   fillMsg();
   $("telx").textContent=tel?`Son numéro : ${C.tel}`:`Le bouton ouvre tes SMS avec le message déjà écrit : il ne te reste qu'à choisir ${C.de} dans tes contacts.`;
   show(9);
-  if(r==="oui"&&anim){const c=$("conf");c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${["#74132a","#c9a86c","#f6efe3","#b7566b"][i%4]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s"></i>`).join("");setTimeout(()=>{c.innerHTML=""},4600)}
+  if(r==="oui"&&anim){const c=$("conf");c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${["#18295a","#d3b47a","#f6efe3","#5a78c0"][i%4]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s"></i>`).join("");setTimeout(()=>{c.innerHTML=""},4600)}
 };
 /* Les boutons « Non » et « Réfléchir » fuient quelques fois, puis se laissent cliquer */
 const MAXF=4,fled={peut:0,non:0};let lastF=0;
